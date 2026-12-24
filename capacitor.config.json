@@ -1,0 +1,10 @@
+{
+  "appId": "com.vantanime.app",
+  "appName": "Vantanime",
+  "webDir": "cap-www",
+  "backgroundColor": "#0c0a13",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0c0a13"
+  }
+}

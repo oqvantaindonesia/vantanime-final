@@ -1,0 +1,58 @@
+"use client";
+
+import React from "react";
+import AnimeCard from "./anime-card";
+import { IAnime } from "@/types/anime";
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "./ui/carousel";
+import SectionHead from "./vanta/section-head";
+import { cn } from "@/lib/utils";
+import BlurFade from "./ui/blur-fade";
+import { ROUTES } from "@/constants/routes";
+
+type Props = {
+  anime: IAnime[];
+  title: string;
+  className?: string;
+};
+
+const AnimeCarousel = (props: Props) => {
+  const [api, setApi] = React.useState<CarouselApi>();
+
+  return (
+    <div className={cn(["flex flex-col gap-5", props.className])}>
+      <SectionHead
+        title={props.title}
+        onPrev={() => api?.scrollPrev()}
+        onNext={() => api?.scrollNext()}
+      />
+      <Carousel className="w-full" setApi={setApi} opts={{}}>
+        <CarouselContent className="w-full">
+          {props.anime?.map((ani, idx) => (
+            <BlurFade key={idx} delay={idx * 0.05} inView>
+              <CarouselItem
+                key={idx}
+                className="lg:basis-[1/5] basis-[1/2] sm:basis-[1/3] md:basis-[1/4] xl:basis-[1/6] 2xl:basis-[1/7]"
+              >
+                <AnimeCard
+                  key={idx}
+                  title={ani.name}
+                  format={ani.type}
+                  href={`${ROUTES.ANIME_DETAILS}/${ani.id}`}
+                  poster={ani.poster}
+                  className="self-center justify-self-center w-[7.6rem] md:w-[11rem]"
+                />
+              </CarouselItem>
+            </BlurFade>
+          ))}
+        </CarouselContent>
+      </Carousel>
+    </div>
+  );
+};
+
+export default AnimeCarousel;

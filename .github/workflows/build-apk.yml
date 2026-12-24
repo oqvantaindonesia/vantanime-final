@@ -1,0 +1,137 @@
+name: Build Android APK (Capacitor)
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "URL web Vantanime yang sudah online (contoh: https://vantanime.vercel.app)"
+        required: false
+        type: string
+      build_type:
+        description: "Tipe build APK"
+        required: false
+        default: "debug"
+        type: choice
+        options:
+          - debug
+          - release
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Capacitor Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor CLI & Android platform
+        run: |
+          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0
+
+      - name: Resolve Server URL
+        id: config
+        env:
+          INPUT_URL: ${{ github.event.inputs.server_url }}
+          SECRET_URL: ${{ secrets.APP_URL }}
+          VAR_URL: ${{ vars.APP_URL }}
+        run: |
+          URL="${INPUT_URL:-${SECRET_URL:-$VAR_URL}}"
+          echo "server_url=${URL}" >> "$GITHUB_OUTPUT"
+          if [ -z "$URL" ]; then
+            echo "::warning::APP_URL / server_url belum diisi. APK akan memakai halaman fallback cap-www/index.html."
+          else
+            echo "Menggunakan server URL: $URL"
+          fi
+
+      - name: Initialize & sync Capacitor Android project
+        env:
+          CAPACITOR_SERVER_URL: ${{ steps.config.outputs.server_url }}
+        run: |
+          if [ -n "$CAPACITOR_SERVER_URL" ]; then
+            node -e '
+              const fs = require("fs");
+              const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
+              const url = process.env.CAPACITOR_SERVER_URL.trim();
+              cfg.server = {
+                url,
+                cleartext: url.startsWith("http://"),
+                androidScheme: url.startsWith("http://") ? "http" : "https"
+              };
+              fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2) + "\n");
+            '
+          fi
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Ensure AndroidManifest permissions
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            grep -q 'android.permission.INTERNET' "$MANIFEST" || \
+              sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET" />\n    <application|' "$MANIFEST"
+            grep -q 'android:usesCleartextTraffic' "$MANIFEST" || \
+              sed -i 's|<application |<application android:usesCleartextTraffic="true" |' "$MANIFEST"
+          fi
+
+      - name: Set app icon from public/icon-512x512.png
+        run: |
+          if [ -f "public/icon-512x512.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp public/icon-512x512.png "$dir/ic_launcher.png"
+                cp public/icon-512x512.png "$dir/ic_launcher_round.png"
+              fi
+            done
+          fi
+
+      - name: Build Android APK with Gradle
+        run: |
+          chmod +x android/gradlew
+          BUILD_TYPE="${{ github.event.inputs.build_type || 'debug' }}"
+          if [ "$BUILD_TYPE" = "release" ]; then
+            ./android/gradlew -p android assembleRelease --no-daemon
+          else
+            ./android/gradlew -p android assembleDebug --no-daemon
+          fi
+
+      - name: Locate APK file
+        id: apk
+        run: |
+          BUILD_TYPE="${{ github.event.inputs.build_type || 'debug' }}"
+          if [ "$BUILD_TYPE" = "release" ]; then
+            APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          else
+            APK_PATH=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          fi
+          echo "apk_path=${APK_PATH}" >> "$GITHUB_OUTPUT"
+          echo "APK berhasil dibuat di: ${APK_PATH}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vantanime-android-apk
+          path: ${{ steps.apk.outputs.apk_path }}
+          retention-days: 30
