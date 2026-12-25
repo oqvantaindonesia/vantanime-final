@@ -2,7 +2,6 @@ import React, { useRef, useState } from "react";
 import { AtSign, Eye, EyeOff, LockKeyhole, UserRound } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import Button from "./common/custom-button";
-import DiscordIcon from "@/icons/discord";
 import { pb } from "@/lib/pocketbase";
 import { toast } from "sonner";
 import { useAuthStore } from "@/store/auth-store";
@@ -29,7 +28,7 @@ function LoginPopoverButton() {
   const auth = useAuthStore();
   const [formData, setFormData] = useState<FormData>(EMPTY);
   const [tabValue, setTabValue] = useState<"login" | "signup">("login");
-  const [busy, setBusy] = useState<"" | "email" | "discord">("");
+  const [busy, setBusy] = useState<"" | "email">("");
   const [error, setError] = useState("");
   const card = useRef<HTMLFormElement>(null);
 
@@ -76,12 +75,7 @@ function LoginPopoverButton() {
     setTabValue("login");
   };
 
-  const loginWithDiscord = async () => {
-    await pb.collection("users").authWithOAuth2({ provider: "discord" });
-    saveAuth();
-  };
-
-  const run = async (kind: "email" | "discord", action: () => Promise<void>) => {
+  const run = async (kind: "email", action: () => Promise<void>) => {
     if (busy) return;
     setBusy(kind);
     setError("");
@@ -200,21 +194,6 @@ function LoginPopoverButton() {
 
           <button type="submit" disabled={!!busy} className="vl-go mt-4 bg-primary text-primary-foreground">
             {busy === "email" ? <Orbit /> : signup ? "Buat akun" : "Masuk"}
-          </button>
-          <button
-            type="button"
-            disabled={!!busy}
-            className="vl-go mt-2.5 bg-slate-700 text-white hover:bg-slate-600"
-            onClick={() => void run("discord", loginWithDiscord)}
-          >
-            {busy === "discord" ? (
-              <Orbit />
-            ) : (
-              <>
-                <DiscordIcon className="mr-2.5" />
-                Lanjut dengan Discord
-              </>
-            )}
           </button>
         </form>
       </PopoverContent>
