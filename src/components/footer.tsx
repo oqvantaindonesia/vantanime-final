@@ -8,18 +8,6 @@ const Footer = () => {
       <p className="max-w-md">
         Temukan, ikuti, dan tonton anime. Data judul dari AniList.
       </p>
-      <p>
-        Dibangun dari{" "}
-        <a
-          href="https://github.com/Dovakiin0/Kitsune"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary underline underline-offset-4"
-        >
-          Kitsune
-        </a>{" "}
-        (lisensi MIT)
-      </p>
     </footer>
   );
 };
