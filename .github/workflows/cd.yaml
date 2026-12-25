@@ -1,4 +1,4 @@
-name: Build and Deploy Kitsune
+name: Build and Deploy Vantanime
 
 on:
   push:
@@ -35,13 +35,13 @@ jobs:
         with:
           context: .
           push: true
-          tags: dovakiin0/kitsune:latest, dovakiin0/kitsune:${{ github.sha }}
+          tags: oqvantaindonesia/vantanime:latest, oqvantaindonesia/vantanime:${{ github.sha }}
 
       - name: Update infra
         env:
           INFRA_DEPLOY_KEY: ${{ secrets.INFRA_DEPLOY_KEY }}
           INFRA_REPO: ${{ secrets.INFRA_REPO }}
-          IMAGE: dovakiin0/kitsune
+          IMAGE: oqvantaindonesia/vantanime
           TAG: ${{ github.sha }}
         run: |
           set -e
@@ -51,15 +51,15 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new"
 
-          git config --global user.email "bot@kitsunee.moe"
-          git config --global user.name "kitsunee-bot"
+          git config --global user.email "bot@vantanime.app"
+          git config --global user.name "vantanime-bot"
 
           rm -rf infra
           git clone --depth 1 "git@github.com:${INFRA_REPO}.git" infra
           cd infra
 
-          sed -i "s|${IMAGE}:[a-zA-Z0-9._-]*|${IMAGE}:${TAG}|g" apps/kitsune/docker-compose.yml
+          sed -i "s|${IMAGE}:[a-zA-Z0-9._-]*|${IMAGE}:${TAG}|g" apps/vantanime/docker-compose.yml
 
           git add .
-          git commit -m "chore(deploy): bump kitsune to ${TAG}" || exit 0
+          git commit -m "chore(deploy): bump vantanime to ${TAG}" || exit 0
           git push

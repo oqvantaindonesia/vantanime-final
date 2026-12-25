@@ -22,11 +22,11 @@ const QueryProvider = (props: Props) => {
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.localStorage) {
-      if (!localStorage.getItem("kitsune_v3_migrated")) {
+      if (!localStorage.getItem("vantanime_v3_migrated")) {
         console.log("Migration: Clearing legacy local storage watched records.");
         localStorage.removeItem("watched");
         localStorage.removeItem("serverPreference");
-        localStorage.setItem("kitsune_v3_migrated", "true");
+        localStorage.setItem("vantanime_v3_migrated", "true");
       }
     }
   }, []);

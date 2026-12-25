@@ -57,7 +57,7 @@ const generateHighlights = (
 };
 
 // --- The Combined ArtPlayer Component ---
-function KitsunePlayer({
+function VantanimePlayer({
   episodeInfo,
   animeInfo,
   subOrDub,
@@ -845,4 +845,4 @@ function KitsunePlayer({
   );
 }
 
-export default KitsunePlayer;
+export default VantanimePlayer;

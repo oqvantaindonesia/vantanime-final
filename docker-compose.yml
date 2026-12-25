@@ -1,10 +1,10 @@
 services:
-  kitsune:
+  vantanime:
     build:
       context: .
       dockerfile: Dockerfile
-    image: kitsune:latest
-    container_name: kitsune
+    image: vantanime:latest
+    container_name: vantanime
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -17,7 +17,7 @@ services:
 
   redis:
     image: redis:8-alpine
-    container_name: kitsune-redis
+    container_name: vantanime-redis
     restart: unless-stopped
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save "" --appendonly no
     ports:

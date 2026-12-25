@@ -27,9 +27,9 @@ WORKDIR /app
 
 RUN apk add --no-cache curl
 
-LABEL org.opencontainers.image.title="Kitsune" \
-  org.opencontainers.image.source="https://github.com/dovakiin0/Kitsune.git" \
-  org.opencontainers.image.vendor="kitsunee.moe"
+LABEL org.opencontainers.image.title="Vantanime" \
+  org.opencontainers.image.source="https://github.com/oqvantaindonesia/vantanime-final.git" \
+  org.opencontainers.image.vendor="vantanime"
 
 RUN addgroup -g 1001 -S nodejs
 RUN adduser -S nextjs -u 1001

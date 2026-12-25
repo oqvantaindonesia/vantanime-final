@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useAnimeStore } from "@/store/anime-store";
 import dynamic from "next/dynamic";
 
-const KitsunePlayer = dynamic(() => import("@/components/kitsune-player"), {
+const VantanimePlayer = dynamic(() => import("@/components/vantanime-player"), {
   ssr: false,
 });
 import { useGetEpisodeData } from "@/query/get-episode-data";
@@ -384,7 +384,7 @@ const VideoPlayerSection = () => {
           ></iframe>
         </div>
       ) : (
-        <KitsunePlayer
+        <VantanimePlayer
           key={`${activeEpisodeId}-${episodeData.sources?.[0]?.url}`}
           episodeInfo={episodeData}
           serversData={{
@@ -531,7 +531,7 @@ const VideoPlayerSection = () => {
               <AlertDescription className="text-xs text-amber-200/80 mt-1">
                 The primary video player is unavailable for this stream.
                 Download the{" "}
-                <strong className="text-amber-100">Kitsune Companion</strong>{" "}
+                <strong className="text-amber-100">Vantanime Companion</strong>{" "}
                 app for a smooth, ad-free experience in the primary player.
               </AlertDescription>
             </div>

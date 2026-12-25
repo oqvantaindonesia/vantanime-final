@@ -1,10 +1,10 @@
 ![logo.png](logo.png)
 
-# Kitsune
+# Vantanime
 
 Watch your favourite anime anywhere, anytime. No ads, no popups.
 
-Kitsune is a modern, open-source anime streaming web application built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/).
+Vantanime is a modern, open-source anime streaming web application built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/).
 
 ---
 
@@ -15,7 +15,7 @@ Kitsune is a modern, open-source anime streaming web application built with [Nex
 - **Rich Anime Discovery**: Explore trending, popular, seasonal anime, search suggestions, and filters powered by AniList.
 - **Advanced Player**: Integrated ArtPlayer with custom HLS playback, audio/subtitles selector, and auto-skip for intro/outro.
 - **User Profiles & Sync**: Bookmarks and watch progress tracking powered by [PocketBase](https://pocketbase.io).
-- **Kitsune Companion**: Lightweight optional desktop helper to bypass ISP restrictions and CORS blocking.
+- **Vantanime Companion**: Lightweight optional desktop helper to bypass ISP restrictions and CORS blocking.
 
 ---
 
@@ -24,7 +24,7 @@ Kitsune is a modern, open-source anime streaming web application built with [Nex
 - **Node.js**: `v20.x` or later (Node 20+ recommended)
 - **PocketBase**: For user authentication, bookmarks, and watch history
 - **(Optional) Redis**: For faster caching of AniList metadata and video manifests (in-memory cache is used if omitted)
-- **(Optional) Go**: `1.22+` if you want to run or build the Kitsune Companion from source
+- **(Optional) Go**: `1.22+` if you want to run or build the Vantanime Companion from source
 
 ---
 
@@ -40,7 +40,7 @@ cp .env.example .env
 | ----------------------------- | -------- | ------------------------ | ------------------------------------------------------- |
 | `NEXT_PUBLIC_POCKETBASE_URL`  | Yes      | `http://localhost:8090`  | PocketBase instance URL                                 |
 | `REDIS_URL`                   | No       | _None_                   | Redis connection string (e.g. `redis://localhost:6379`) |
-| `NEXT_PUBLIC_LOCAL_PROXY_URL` | No       | `http://127.0.0.1:43210` | URL of the local Kitsune Companion                      |
+| `NEXT_PUBLIC_LOCAL_PROXY_URL` | No       | `http://127.0.0.1:43210` | URL of the local Vantanime Companion                      |
 | `DOMAIN_URL`                  | No       | `localhost:3000`         | Host domain for OpenGraph cards                         |
 
 ---
@@ -50,8 +50,8 @@ cp .env.example .env
 1. **Clone the repository**:
 
    ```bash
-   git clone https://github.com/dovakiin0/Kitsune.git
-   cd Kitsune
+   git clone https://github.com/oqvantaindonesia/vantanime-final.git
+   cd vantanime-final
    ```
 
 2. **Install dependencies**:
@@ -77,7 +77,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## PocketBase Setup
 
-Kitsune uses PocketBase to manage users, authentication, bookmarks, and watch history.
+Vantanime uses Supabase to manage users, authentication, bookmarks, and watch history.
 
 1. Download and run [PocketBase](https://pocketbase.io/docs/):
    ```bash
@@ -90,9 +90,9 @@ Kitsune uses PocketBase to manage users, authentication, bookmarks, and watch hi
 
 ---
 
-## Kitsune Companion
+## Vantanime Companion
 
-The **Kitsune Companion** is an optional desktop utility that runs locally on your computer (`http://127.0.0.1:43210`). It routes video streams directly from your personal IP address, bypassing ISP blocks, Cloudflare challenges, and browser CORS limitations.
+The **Vantanime Companion** is an optional desktop utility that runs locally on your computer (`http://127.0.0.1:43210`). It routes video streams directly from your personal IP address, bypassing ISP blocks, Cloudflare challenges, and browser CORS limitations.
 
 The web app automatically detects when Companion is running.
 
@@ -109,8 +109,8 @@ To build a standalone executable:
 
 ```bash
 cd companion
-go build -o kitsune-companion .
-./kitsune-companion
+go build -o vantanime-companion .
+./vantanime-companion
 ```
 
 ### Option B: Download Prebuilt Binary
@@ -123,7 +123,7 @@ Download the precompiled binary for Windows, macOS, or Linux from the [GitHub Re
 
 ### Option 1: Docker Compose (Recommended)
 
-Start Kitsune with an accompanying Redis instance:
+Start Vantanime with an accompanying Redis instance:
 
 ```bash
 docker compose up -d --build
@@ -136,14 +136,14 @@ Access the app at `http://localhost:3000`.
 1. **Build the container image**:
 
    ```bash
-   docker build -t kitsune .
+   docker build -t vantanime .
    ```
 
 2. **Run the container**:
    ```bash
    docker run -p 3000:3000 \
      -e NEXT_PUBLIC_POCKETBASE_URL="http://host.docker.internal:8090" \
-     kitsune
+     vantanime
    ```
 
 ---

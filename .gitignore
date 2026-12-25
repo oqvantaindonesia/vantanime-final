@@ -47,7 +47,7 @@ GEMINI.md
 specs/
 **/.cache/
 companion/dist/
-companion/kitsune-companion*
+companion/vantanime-companion*
 companion/*.syso
 companion/*.icns
 *.exe
